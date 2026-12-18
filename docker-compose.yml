@@ -25,8 +25,8 @@ services:
         if [ ! -s "$$K" ]; then
           python3 -c "import secrets; print(secrets.token_urlsafe(32))" > "$$K"
           chmod 600 "$$K"
-          echo "VOICESTUDIO_CHAVE_INICIAL=$$(cat "$$K")"
         fi
+        echo "VOICESTUDIO_CHAVE=$$(cat "$$K")"
         export OMNIVOICE_API_KEY="$$(cat "$$K")"
         exec python3 backend/docker_entrypoint.py
 
