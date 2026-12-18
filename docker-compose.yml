@@ -6,7 +6,7 @@ services:
     mem_limit: 3g
     memswap_limit: 3g
     ports:
-      - "127.0.0.1:3900:3900"
+      - "3900:3900"
     volumes:
       - voicestudio-data:/app/omnivoice_data
     environment:
